@@ -1,0 +1,10 @@
+{
+  "ID": "DAX_DATABRICKS_IMPLEMENTATION_2_0_NOT_ALLOWED",
+  "Name": "Databricks Implementation 2.0 is not allowed",
+  "Category": "DAX Expressions",
+  "Description": "Partitions and shared expressions that connect to Azure Databricks must not specify Implementation=\"2.0\" in the M expression. The parameter is required for refresh to work in Power BI Desktop, but the query must not include it when the model is published to Power BI Service. Remove Implementation=\"2.0\" from the Databricks.Query or Databricks.Catalogs call before publishing.",
+  "Severity": 5,
+  "Scope": "Partition, NamedExpression",
+  "Expression": "(Expression.Contains(\"Databricks.Query\") or Expression.Contains(\"Databricks.Catalogs\")) and Expression.Contains(\"Implementation=\"\"2.0\"\"\")",
+  "CompatibilityLevel": 1200
+}
